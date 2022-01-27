@@ -1,0 +1,28 @@
+  Passive Recon is practically performing OSINT on a target. This is
+  all done by following a strict "no touching" policy. This means no
+  connections to the target and minimizing the amount of information
+  you give to the target about who you are. The most touching you can
+  do is a DNS lookup. Here I'll discuss some specific tools and their
+  usage.
+** dnslookup
+   This is a pretty straight forward and commonly used tool for
+   networking. It does what it says: performs a DNS lookup on the
+   specified domain. You can even specify a server. This can be useful
+   if the target has a publically accessible DNS server. This way, you
+   can connect to their server and perform lookups, but that doesn't
+   really fit the scope of this phase. Good to know for later however.
+** shodan.io
+   Shodan is a search engine for publically availible servers. If
+   indexed, a search can show open ports, ISP information, and a guess
+   on what services are run on the specific ports.
+** Google Dorking/Hacking
+   Google, a normal web search we are all familiar with, has some
+   specific features that allows us to narrow down a search to find
+   exactly what we want to find. However, if the correct query is run,
+   this could expose some burried files or webpages that can help in a
+   penetration test. 
+
+   A great resource for this is [[https://www.exploit-db.com/google-hacking-database][ExploitDB]]. This is a repository of
+   crafted queries that expose a lot of "Juicy Info". Searching for a
+   specific ~site:~ or looking for admin ~inurl:~ or looking for a
+   specific ~filetype:~ are useful flags for this.
