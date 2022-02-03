@@ -3,7 +3,7 @@
    connect to the box, I would get the DE options, but when I selected
    any of the options, I would just get a black screen with a
    disconnect soon after. I managed to fix this simply by restarting
-   the box and retrying to connect. This was successfulo.
+   the box and retrying to connect. This was successful.
 ** Passive Recon
    This was a very interesting assignment to do. While I am familiar
    with OSINT, I hadn't really conducted it for any other reason than
@@ -11,7 +11,7 @@
    because we picked a security company that was a lot better at
    hiding their information than others. It was still good
    practice. Using Shodan and looking at what we could find that was
-   publically available was very interesting.
+   publicly available was very interesting.
 ** Active Recon
    This module was relatively simple for me. I took a course over this
    past break on TryHackMe that walked me through the basics of
