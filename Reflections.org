@@ -17,4 +17,7 @@
    past break on TryHackMe that walked me through the basics of
    pentesting. Nmap was covered extensively. What I didn't know about
    was the extent of ~fping~ or that you can just ~echo /dev/tcp~ to
-   send a tcp message to a target. That was super interesting for me.
+   send a tcp message to a target. That was super interesting for
+   me. I also have used bash for a long while, both in the console and
+   as a scripting language.
+
