@@ -12,3 +12,9 @@
    hiding their information than others. It was still good
    practice. Using Shodan and looking at what we could find that was
    publically available was very interesting.
+** Active Recon
+   This module was relatively simple for me. I took a course over this
+   past break on TryHackMe that walked me through the basics of
+   pentesting. Nmap was covered extensively. What I didn't know about
+   was the extent of ~fping~ or that you can just ~echo /dev/tcp~ to
+   send a tcp message to a target. That was super interesting for me.
