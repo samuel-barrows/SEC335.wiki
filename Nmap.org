@@ -1,4 +1,4 @@
-   nmap is a port scanner. Probably the best. By default, you can
+   nmap is a port scanner. Probably the best one. By default, you can
    simply run it with the following:
 
    #+BEGIN_SRC bash
