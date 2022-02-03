@@ -1,0 +1,53 @@
+   Just because we have nmap does not mean we can use it. Imagine we
+   have a foothold on a network, a Linux box. Why would a system's
+   administrator install nmap on this machine (unless it is then
+   whatever)? We'll need to know how to learn some built-in Linux
+   methods to conduct our recon.
+
+*** Linux Network Devices
+    Linux likes to treat everything like a file. Even it's devices,
+    stored in ~/dev/~. Even things like ~tcp~ or ~udp~ exist here,
+    even if they don't show up in an ~ls~ or ~ls -l~ even. This allows
+    us to do things such as the following:
+
+    #+BEGIN_SRC
+      echo >/dev/tcp/TARGETIP/TARGETPORT 2>/dev/null
+    #+END_SRC
+
+    The above will ~echo~ nothing into ~/dev/tcp/TARGETIP/TARGETPORT~
+    and only return successful "pings". If we can do the same with UDP
+    or any other network "device" that Linux stores. A script like
+    [[https://github.com/samuel-barrows/SEC335/blob/main/portscan2.sh][this]] does just that. With a provided list of hosts and a provided
+    lists of ports to scan, we can scan a list of machines for the
+    ports provided like we might do with nmap or another port scanner.
+
+*** ping and fping
+
+    ~ping~ is pretty straight forward. This will send an ICMP request
+    to the specified target machine. Syntax is as follows:
+
+    #+BEGIN_SRC bash
+      ping -cX IPADDR
+    #+END_SRC
+
+    Where X is the amount of times we want to ping the specified
+    IPADDR. By default, on Linux, ping will go forever. You will have
+    to CTRL+C out of it. in order for it to stop.
+
+    ~fping~ is a little different. While it still sends ICMP requests,
+    we can do more with it. 
+
+    #+BEGIN_SRC bash
+      fping -a -s -g IP1 IP2
+    #+END_SRC
+
+    This will scan for only alive (~-a~) hosts and show statistics
+    (~-s~), for a list (~-g~) of IP addresses. Unlike ping, we can 1)
+    provide a list, and 2) scan for just alive hosts. Any hosts that
+    are "dead" in the list will be output to ~stderr~. This allows us
+    to redirect all "dead" hosts to ~/dev/null~, generating a list of
+    only live hosts.
+
+    #+BEGIN_SRC bash
+      fping -a -s -g IP1 IP2 2> /dev/null
+    #+END_SRC
