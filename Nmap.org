@@ -1,0 +1,53 @@
+   nmap is a port scanner. Probably the best. By default, you can
+   simply run it with the following:
+
+   #+BEGIN_SRC bash
+   sudo nmap IPADDR
+   #+END_SRC
+
+   nmap should be run with sudo most times. You can run it without,
+   but it will only run a SYN scan and you can't specify a lot of
+   options.
+
+   There are a number of different scans for nmap. Some of them are
+   listed below:
+
+   #+BEGIN_SRC bash
+     sudo nmap -sV IPADDR #attempts to guess the service running
+     sudo nmap -A IPADDR #attempts to guess OS version
+     sudo nmap -sT IPADDR #runs a TCP scan
+     sudo nmap -sU IPADDR #runs a UDP scan
+     sudo nmap -sS IPADDR #runs a SYN scan
+   #+END_SRC
+
+   /Note on the OS version. It is very innacurate. However, it can, at/
+   /the very least, let you know if you are dealing with a Windows,/
+   /Linux, or even Mac machine. While the OS version will be most/
+   /likely wrong, atleast you have a general idea. Something to keep in/
+   /mind./
+
+   These will all run their aforementioned scans on the 1000 most
+   popular ports. This can be useful, but we might also want to go
+   outside of this, or better yet, target a specific port that we
+   might think is open. We can specify ports or port ranges with the
+   following:
+
+   #+BEGIN_SRC bash
+     sudo nmap -sV IPADDR -p 445,3389 #runs a service guess on the specifc
+				     #ports, 445 and 3389
+   #+END_SRC
+
+   We might run the above scan on a Windows box, as 445 and 3389 are
+   popular on Windows machines. However, know that Windows can be,
+   well, insucceptable to pings. This is because Windows will block
+   all ICMP requests by default. If the scans fail against Windows,
+   then we can specify the ~-Pn~ flag. ~-Pn~ will cut out the host
+   discovery phase, which starts with an ICMP request, failing if it
+   doesn't recieve a response from the target.
+
+   #+BEGIN_SRC bash
+     sudo nmap -Pn -sV IPADDR -p 445,3389
+   #+END_SRC
+
+   
+
