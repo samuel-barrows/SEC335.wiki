@@ -1,0 +1,62 @@
+   DNS is something that we can take advantage of in our attacks as it
+   could give us some details about machines on the target's network.
+
+   *Some important notes:*
+   * DNS runs on port 53 by default
+   * A zone transfer is a pull of all the DNS records on a server
+     * A zone transfer runs on TCP
+
+*** nslookup
+    ~nslookup~ or name server lookup is a tool that is used to query
+    DNS servers. By default, it will use the default server of the
+    it's host. We can also specify a target server to query against
+    #+BEGIN_SRC bash
+    nslookup TARGET SERVER
+    #+END_SRC
+    Where ~TARGET~ is the IP or DNS record of the machine we want to
+    query against and ~SERVER~ is the IP of the DNS server we want to
+    use. Again, the server is optional, but useful in many situations.
+
+    We can add this to a script to query every IP in a subnet as found
+    here: [[https://github.com/samuel-barrows/SEC335/blob/main/week3/dnsscan.sh]]
+
+*** nmap
+  Our favorite network scanner has the ability to do some DNS
+  enumeration. If we want to scan a network for DNS servers, remember
+  that DNS runs on port 53 by default. This might not be changed on a
+  network, so scanning for it is useful.
+
+  #+BEGIN_SRC bash
+    #scan for DNS servers and format in a greppable way
+    sudo nmap -Pn -sT 10.0.5.0/24 -p53 --open -oG dns-results.txt
+    #grep our results
+    cat dns-results.txt | grep -v "Nmap" | grep -v "Status" | cut -d " " -f 2
+  #+END_SRC
+
+  Once we have the DNS server, we can run a scan to get some DNS results:
+
+  #+BEGIN_SRC bash
+  sudo nmap -sL -Pn --dns-servers DNS_SRV SUBNET
+  #+END_SRC
+
+  While this scan will pump out results for every single IP, it can be
+  parsed for DNS results.
+
+*** Zone Transfers
+    A zone transfer is a way, as mentioned above, of /transfering/ DNS
+    /zones/. While it would be used to simply move records from one
+    server to another, if a DNS server has the ability to have a
+    transfer done on it by just anyone, all of the records could be
+    leaked.
+
+    #+BEGIN_SRC bash
+      dig @8.8.8.8 +short NS zonetransfer.me
+      dig axfr @nsztm1.digi.ninja zonetransfer.me
+    #+END_SRC
+
+    There are two things going on here. The first line will find the
+    name servers associated with the domain ~zonetransfer.me~. One of
+    them is ~nsztm1.digi.ninja~. This allows us to attempt a zone
+    transfer with the last line. 
+
+   
