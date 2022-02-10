@@ -20,4 +20,10 @@
    send a tcp message to a target. That was super interesting for
    me. I also have used bash for a long while, both in the console and
    as a scripting language.
+** DNS
+   I thought I knew a lot about DNS, but there were still a decent
+   amount that I learned in this lab. I didn't know much about zone
+   transfers at all or how they could be exploited like we
+   demonstrated in this lab. I also didn't know that nmap was able to do
+   the DNS scans that we completed.
 
