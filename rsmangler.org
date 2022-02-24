@@ -10,3 +10,10 @@
   crash when given length limits, and when I would make a long list,
   it would still not work as a password list.
 
+  It is important to specify a few options when you are limiting the
+  length. A good example is the following:
+
+  #+BEGIN_SRC bash
+  rsmangler --file SMALLLIST -x 12 -m 9  -l -s -e -i -p -u  -a --output MANGLEDLIST 
+  #+END_SRC
+
