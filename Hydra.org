@@ -1,0 +1,10 @@
+  ~hydra~ is a tool used for login cracking that supports multiple
+  protocols. A basic example of using it is as follows:
+
+  #+BEGIN_SRC bash
+    hydra -l USER -P PASSLIST TARGET PROTOCOL
+    #EXAMPLE FOR SSH
+    hydra -l USER -P PASSLIST TARGET -t 4 ssh
+  #+END_SRC
+
+  
