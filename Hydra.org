@@ -5,6 +5,13 @@
     hydra -l USER -P PASSLIST TARGET PROTOCOL
     #EXAMPLE FOR SSH
     hydra -l USER -P PASSLIST TARGET -t 4 ssh
+    #EXAMPLE FOR HTTP AUTH
+    hydra -l USER -P PASSLIST -s 80 -f TARGET http-get /page/
   #+END_SRC
 
-  
+ It's important to have the tailing "/" on the target page. Otherwise,
+ hydra will get confused.
+
+ For HTTP basic auth, you need to do a GET request on the page, not a
+ POST request.
+
