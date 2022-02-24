@@ -1,0 +1,12 @@
+  rsmangler will take a small wordlist and make it bigger, add
+  characters, and try and make a better wordlist.
+
+  #+BEGIN_SRC bash
+    rsmangler -f smalllist.txt > biglist.txt #no limits on length
+    rsmangler -m MIN -x MAX -f smalllist > biglist # limits on length
+  #+END_SRC
+
+  rsmangler is the tool that killed this lab. It would continue to
+  crash when given length limits, and when I would make a long list,
+  it would still not work as a password list.
+
