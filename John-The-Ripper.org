@@ -1,0 +1,16 @@
+
+  John the Ripper is a password cracker that ability to crack
+  passwords in an number of different formats. To use it, you simply
+  have to run it with the following:
+
+  #+BEGIN_SRC bash
+    john LISTOFHASHES
+    #OR
+    john --wordlist=WORDLIST LISTOFHASHES
+  #+END_SRC
+
+  This will run ~john~ on the specified hashes. It can work with a
+  custom wordlist or a default one. The choice is yours. It's best to
+  run this on a dedicated machine or a beefy VM as it can be quite
+  intensive.
+
