@@ -1,0 +1,12 @@
+
+  Hashcat, like John the Ripper, is a password cracker that will crack
+  hashses in a number of different hashing formats. You run it with
+  the following:
+
+  #+BEGIN_SRC bash
+  hashcat -m 1800 -a 0 -o OUTPUT.txt HASHLIST WORDLIST
+  #+END_SRC
+
+  Specifying the output, hashlist, and wordlist you would like to use
+  will yield you the passwords that you need cracked. It works much
+  the same to JtR.
