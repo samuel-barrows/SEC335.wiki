@@ -1,0 +1,21 @@
+  People like to ~chmod 777~ files. It just makes it easy. How do we
+  find them? Well, the ~find~ util has the ability to find files with
+  specific permissions in octal:
+
+  #+BEGIN_SRC
+  find / -user root -perm -4000 -print 2>/dev/null
+  #+END_SRC
+
+  The above command will find all users owned by root that run with
+  SUID permissions. SUID meaning it will run under a specific user,
+  most likely root, no matter the user that ran the file.
+
+  The following will find world readable files:
+
+  #+BEGIN_SRC
+  find / -perm -0002 -print 2>/dev/null
+  #+END_SRC
+
+  This may yield a number of false positives. Having a baseline for
+  what is normally world readable for a distro will be good when
+  querying a new target.
